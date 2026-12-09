@@ -1,0 +1,36 @@
+# VK MART — Netlify deployment (React SPA + Express API as a Function)
+#
+# Set Netlify's "Base directory" to this folder (vk-mart-mern), or leave it
+# blank when the repository root is already vk-mart-mern.
+
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Production uses MongoDB Atlas; never download the embedded Mongo binary.
+  MONGOMS_DISABLE_POSTINSTALL = "1"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# API rewrites must come before the SPA fallback.
+[[redirects]]
+  from = "/api"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# React Router routes (/products, /product/:slug, /cart, /admin, ...)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,23 @@
+{
+  "name": "vk-mart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VK MART - a modern vegetable shopping experience built with React, Express and MongoDB",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c green,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "seed:reset": "npm run seed:reset -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
