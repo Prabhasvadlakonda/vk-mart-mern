@@ -38,11 +38,13 @@ jobs:
         run: npm run build -w client
         env:
           VITE_STATIC_DATA: "true"
-          VITE_BASE_PATH: "/vk-mart-mern/"
+          # Served from the root of the custom domain (https://vkmart.com/).
+          VITE_BASE_PATH: "/"
 
       - name: Prepare GitHub Pages files
         run: |
           cp client/dist/index.html client/dist/404.html
+          printf 'vkmart.com\n' > client/dist/CNAME
           touch client/dist/.nojekyll
 
       - name: Upload Pages artifact
